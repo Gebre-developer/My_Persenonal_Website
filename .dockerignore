@@ -6,3 +6,6 @@ backend/.env
 backend/vendor/
 vendor/
 *.log
+
+# Private database backup
+backend/database/personal_website.sql
