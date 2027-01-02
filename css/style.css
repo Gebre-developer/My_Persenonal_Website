@@ -1,13 +1,11 @@
 /* =====================================================
    GEBRESELASSIE SISAY - PERSONAL PORTFOLIO
-   Responsive and Compact Main Stylesheet
+   Main Stylesheet
+   Responsive Design for Desktop, Tablet and Mobile
 ===================================================== */
 
-/* 1. DESIGN SETTINGS */
 
-
-
-/* 2. GLOBAL STYLES */
+/* 1. GLOBAL STYLES */
 
 * {
     margin: 0;
@@ -35,7 +33,7 @@ body {
 a {
     color: inherit;
     text-decoration: none;
-    transition: .2s ease;
+    transition: 0.2s ease;
 }
 
 img {
@@ -64,14 +62,14 @@ ol {
 }
 
 
-/* 3. HEADER AND NAVIGATION */
+/* 2. HEADER AND NAVIGATION */
 
 header,
 .main-header {
     width: 100%;
     padding: 9px 3%;
     background: #102f42;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
     flex-shrink: 0;
 
     position: sticky;
@@ -125,6 +123,7 @@ nav ul,
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 2px;
+
     list-style: none;
     padding: 0;
     margin: 0;
@@ -134,10 +133,12 @@ nav a,
 .main-nav a {
     display: block;
     padding: 6px 7px;
+
     color: #dce8ed;
     font-size: 10.5px;
     font-weight: 600;
     white-space: nowrap;
+
     border-radius: 5px;
 }
 
@@ -146,7 +147,7 @@ nav a.active,
 .main-nav a:hover,
 .main-nav a.active {
     color: white;
-    background: rgba(255, 255, 255, .13);
+    background: rgba(255, 255, 255, 0.13);
 }
 
 nav a.active,
@@ -155,7 +156,7 @@ nav a.active,
 }
 
 
-/* 4. GENERAL PAGE LAYOUT */
+/* 3. GENERAL PAGE LAYOUT */
 
 .container,
 .projects-container,
@@ -188,20 +189,22 @@ nav a.active,
 .page-heading p {
     max-width: 680px;
     margin: auto;
+
     color: #778791;
     font-size: 12px;
 }
 
 
-/* 5. GENERAL SECTIONS */
+/* 4. GENERAL CONTENT SECTIONS */
 
 .section {
     padding: 13px 17px;
     margin-bottom: 10px;
-    background: #ffffff;
+
+    background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
 }
 
 .section h2 {
@@ -240,7 +243,7 @@ nav a.active,
 }
 
 
-/* 6. BUTTONS */
+/* 5. BUTTONS */
 
 .main-button,
 .outline-button,
@@ -249,11 +252,14 @@ nav a.active,
     align-items: center;
     justify-content: center;
     gap: 6px;
+
     padding: 8px 14px;
+
     border-radius: 6px;
     font-size: 11px;
     font-weight: 700;
-    transition: .2s ease;
+
+    transition: 0.2s ease;
 }
 
 .main-button,
@@ -281,7 +287,7 @@ nav a.active,
 }
 
 
-/* 7. HOME PAGE */
+/* 6. HOME PAGE */
 
 .home-container {
     flex: 1;
@@ -289,6 +295,7 @@ nav a.active,
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+
     padding-top: 10px;
     padding-bottom: 10px;
 }
@@ -298,7 +305,9 @@ nav a.active,
     align-items: center;
     justify-content: space-between;
     gap: 25px;
+
     padding: 20px 25px;
+
     background: linear-gradient(120deg, #e6f2f4, #f8fafb);
     border: 1px solid #d9e8eb;
     border-radius: 14px;
@@ -312,8 +321,10 @@ nav a.active,
     display: inline-block;
     padding: 4px 9px;
     margin-bottom: 7px;
+
     color: #066773;
     background: #d8edef;
+
     border-radius: 5px;
     font-size: 9px;
     font-weight: 800;
@@ -347,10 +358,12 @@ nav a.active,
     width: 155px;
     height: 155px;
     flex-shrink: 0;
+
     object-fit: cover;
     border-radius: 50%;
     border: 5px solid white;
-    box-shadow: 0 8px 20px rgba(16, 47, 66, .10);
+
+    box-shadow: 0 8px 20px rgba(16, 47, 66, 0.10);
 }
 
 .home-buttons {
@@ -364,11 +377,14 @@ nav a.active,
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+
     padding: 11px 15px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
 }
 
 .home-summary h2 {
@@ -386,7 +402,9 @@ nav a.active,
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+
     padding: 7px 11px;
+
     background: #e6f3f4;
     border-radius: 6px;
 }
@@ -423,16 +441,18 @@ nav a.active,
 
 .card {
     padding: 13px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
-    transition: .2s ease;
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
+    transition: 0.2s ease;
 }
 
 .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(16, 47, 66, .10);
+    box-shadow: 0 8px 20px rgba(16, 47, 66, 0.10);
 }
 
 .card h3 {
@@ -459,7 +479,7 @@ nav a.active,
 }
 
 
-/* 8. ABOUT AND EDUCATION PAGES */
+/* 7. ABOUT AND EDUCATION PAGES */
 
 .about-page .section,
 .education-page .section {
@@ -479,7 +499,7 @@ nav a.active,
 }
 
 
-/* 9. SKILLS PAGE */
+/* 8. SKILLS PAGE */
 
 .skills-page {
     flex: 1;
@@ -487,6 +507,7 @@ nav a.active,
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+
     padding-top: 12px;
     padding-bottom: 12px;
 }
@@ -508,10 +529,12 @@ nav a.active,
 
 .skills-section {
     padding: 13px 16px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
 }
 
 .skills-section h2 {
@@ -533,6 +556,7 @@ nav a.active,
 .skill-card {
     padding: 9px;
     text-align: center;
+
     background: #f8fafb;
     border: 1px solid #e0e8ec;
     border-radius: 7px;
@@ -557,8 +581,10 @@ nav a.active,
     display: inline-block;
     margin-top: 5px;
     padding: 3px 7px;
+
     color: #066773;
     background: #e6f3f4;
+
     border-radius: 5px;
     font-size: 9px;
     font-weight: 700;
@@ -576,8 +602,10 @@ nav a.active,
     flex-direction: column;
     align-items: center;
     gap: 4px;
+
     padding: 9px 5px;
     text-align: center;
+
     background: #f8fafb;
     border: 1px solid #e0e8ec;
     border-radius: 7px;
@@ -592,7 +620,7 @@ nav a.active,
 }
 
 
-/* 10. PROJECTS PAGE */
+/* 9. PROJECTS PAGE */
 
 .projects-heading {
     text-align: center;
@@ -604,8 +632,10 @@ nav a.active,
     display: inline-block;
     padding: 3px 9px;
     margin-bottom: 5px;
+
     color: #066773;
     background: #e6f3f4;
+
     border-radius: 20px;
     font-size: 9px;
     font-weight: 700;
@@ -619,6 +649,7 @@ nav a.active,
 .projects-heading p {
     max-width: 720px;
     margin: auto;
+
     color: #778791;
     font-size: 11px;
 }
@@ -632,30 +663,38 @@ nav a.active,
 .project-card {
     min-width: 0;
     min-height: 205px;
+
     display: flex;
     flex-direction: column;
+
     padding: 14px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
-    transition: .2s ease;
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
+    transition: 0.2s ease;
 }
 
 .project-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(16, 47, 66, .10);
+    box-shadow: 0 8px 20px rgba(16, 47, 66, 0.10);
 }
 
 .project-icon {
     width: 36px;
     height: 36px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-bottom: 8px;
+
     color: #087f8c;
     background: #e6f3f4;
+
     border-radius: 8px;
     font-size: 12px;
     font-weight: 800;
@@ -686,7 +725,9 @@ nav a.active,
     align-items: center;
     gap: 6px;
     align-self: flex-start;
+
     margin-top: auto;
+
     color: #087f8c;
     font-size: 11px;
     font-weight: 700;
@@ -696,14 +737,17 @@ nav a.active,
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
+
     margin-top: auto;
     margin-bottom: 8px;
 }
 
 .project-tech span {
     padding: 3px 6px;
+
     color: #066773;
     background: #e6f3f4;
+
     border-radius: 4px;
     font-size: 9px;
 }
@@ -711,8 +755,10 @@ nav a.active,
 .project-photo {
     width: 100%;
     height: 110px;
+
     object-fit: cover;
     border-radius: 6px;
+
     margin-bottom: 8px;
 }
 
@@ -720,6 +766,7 @@ nav a.active,
     margin-top: 15px;
     padding: 17px;
     text-align: center;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
@@ -733,12 +780,13 @@ nav a.active,
 .projects-closing p {
     max-width: 650px;
     margin: 0 auto 10px;
+
     color: #778791;
     font-size: 11px;
 }
 
 
-/* 11. PROJECT DETAILS PAGE */
+/* 10. PROJECT DETAILS PAGE */
 
 .project-details-heading {
     text-align: center;
@@ -763,10 +811,12 @@ nav a.active,
 
 .details-card {
     padding: 13px 15px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
 }
 
 .details-card h2 {
@@ -787,8 +837,10 @@ nav a.active,
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
+
     margin-top: 10px;
     padding: 12px 14px;
+
     background: #edf3f5;
     border-radius: 10px;
 }
@@ -826,7 +878,7 @@ nav a.active,
 }
 
 
-/* 12. GOALS PAGE */
+/* 11. GOALS PAGE */
 
 .goals-page .container {
     padding-top: 12px;
@@ -849,7 +901,7 @@ nav a.active,
 }
 
 
-/* 13. CONTACT PAGE */
+/* 12. CONTACT PAGE */
 
 .contact-main {
     flex: 1;
@@ -880,10 +932,12 @@ nav a.active,
 
 .contact-panel {
     padding: 15px;
+
     background: white;
     border: 1px solid #e0e8ec;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(16, 47, 66, .06);
+
+    box-shadow: 0 3px 12px rgba(16, 47, 66, 0.06);
 }
 
 .contact-panel h2 {
@@ -908,7 +962,9 @@ nav a.active,
     display: flex;
     align-items: center;
     gap: 8px;
+
     padding: 9px;
+
     background: #f8fafb;
     border: 1px solid #e0e8ec;
     border-radius: 6px;
@@ -955,8 +1011,10 @@ nav a.active,
 .contact-form textarea {
     width: 100%;
     padding: 8px 9px;
+
     border: 1px solid #d2dfe3;
     border-radius: 6px;
+
     background: white;
     color: #465963;
     font-size: 11px;
@@ -967,8 +1025,13 @@ nav a.active,
     resize: vertical;
 }
 
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
-/* 14. SHARED FOOTER FOR ALL 12 PAGES */
+
+/* 13. FOOTER */
 
 footer,
 .main-footer,
@@ -976,7 +1039,9 @@ footer,
     width: 100%;
     margin-top: auto;
     padding: 10px 15px;
+
     flex-shrink: 0;
+
     background: #102f42;
     color: #dce8ed;
     text-align: center;
@@ -997,7 +1062,7 @@ footer a,
 }
 
 
-/* 15. TABLET RESPONSIVENESS */
+/* 14. TABLET RESPONSIVENESS */
 
 @media (max-width: 1100px) {
 
@@ -1021,6 +1086,7 @@ footer a,
 }
 
 @media (max-width: 850px) {
+
     .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1039,7 +1105,7 @@ footer a,
 }
 
 
-/* 16. MOBILE RESPONSIVENESS */
+/* 15. MOBILE RESPONSIVENESS */
 
 @media (max-width: 768px) {
 
@@ -1122,7 +1188,7 @@ footer a,
 }
 
 
-/* 17. SMALL MOBILE SCREENS */
+/* 16. SMALL MOBILE SCREENS */
 
 @media (max-width: 600px) {
 
@@ -1153,9 +1219,10 @@ footer a,
 }
 
 
-/* 18. VERY SMALL SCREENS */
+/* 17. VERY SMALL SCREENS */
 
 @media (max-width: 400px) {
+
     .logo {
         font-size: 20px;
     }
@@ -1179,7 +1246,7 @@ footer a,
 }
 
 
-/* 19. ACCESSIBILITY */
+/* 18. ACCESSIBILITY */
 
 a:focus-visible,
 button:focus-visible,
@@ -1190,12 +1257,15 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
+
+/* Respect users who prefer reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }

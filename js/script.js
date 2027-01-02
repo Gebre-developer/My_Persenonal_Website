@@ -1,7 +1,7 @@
 
-/* =========================================
-   1. ACTIVE NAVIGATION
-========================================= */
+// =========================================
+// 1. ACTIVE NAVIGATION
+// =========================================
 function setActiveNav() {
     const currentPage = window.location.pathname.split("/").pop();
     const links = document.querySelectorAll("header nav a");
@@ -16,9 +16,9 @@ function setActiveNav() {
 }
 
 
-/* =========================================
-   2. HOME PAGE GREETING
-========================================= */
+// =========================================
+// 2. HOME PAGE GREETING
+// =========================================
 function setGreeting() {
     const heading = document.querySelector(".home-text h1");
 
@@ -39,9 +39,9 @@ function setGreeting() {
 }
 
 
-/* =========================================
-   3. SKILL BAR ANIMATION
-========================================= */
+// =========================================
+// 3. SKILL BAR ANIMATION
+// =========================================
 function animateSkills() {
     const bars = document.querySelectorAll(".skill-level");
 
@@ -58,16 +58,25 @@ function animateSkills() {
 }
 
 
-/* =========================================
-   4. CONTACT FORM
-========================================= */
+// =========================================
+// 4. CONTACT FORM
+// =========================================
 function setupContactForm() {
     const form = document.querySelector(".contact-form");
 
     if (!form) return;
 
+    // Use local PHP backend when running locally.
+    // Use Render backend when running the live website.
     const API_URL =
-        "https://my-persenonal-website.onrender.com/backend/api/contact.php";
+        window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+            ? "/backend/api/contact.php"
+            : "https://my-persenonal-website.onrender.com/backend/api/contact.php";
+
+    // Prevent normal form submission
+    form.removeAttribute("action");
+    form.removeAttribute("method");
 
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -77,25 +86,21 @@ function setupContactForm() {
         const subject = document.getElementById("my-subject").value.trim();
         const message = document.getElementById("my-message").value.trim();
 
-        // Check empty fields
         if (!name || !email || !subject || !message) {
             alert("Please fill in all fields.");
             return;
         }
 
-        const submitButton = form.querySelector('[type="submit"]');
-        const originalButtonText = submitButton
-            ? submitButton.textContent
-            : "";
+        const button = form.querySelector('[type="submit"]');
 
-        // Disable button while sending
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = "Sending...";
-        }
+        if (!button) return;
+
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Sending...";
 
         try {
-            // Send contact information to PHP backend
             const response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
@@ -111,17 +116,16 @@ function setupContactForm() {
 
             const result = await response.json();
 
-            // Check server response
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Unable to send your message."
+                    result.message || "Message could not be sent."
                 );
             }
 
-            // Success only after database insertion
             alert(
-                "Thank you, " + name +
-                "! Your message has been saved successfully."
+                "Message sent successfully! Thank you, " +
+                name +
+                ". Your message has been received."
             );
 
             form.reset();
@@ -129,25 +133,19 @@ function setupContactForm() {
         } catch (error) {
             console.error("Contact form error:", error);
 
-            alert(
-                error.message ||
-                "Unable to send your message. Please try again later."
-            );
+            alert("Unable to send your message. Please try again later.");
 
         } finally {
-            // Enable button again
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
-            }
+            button.disabled = false;
+            button.textContent = originalText;
         }
     });
 }
 
 
-/* =========================================
-   5. AUTOMATIC FOOTER YEAR
-========================================= */
+// =========================================
+// 5. AUTOMATIC FOOTER YEAR
+// =========================================
 function updateFooterYear() {
     const footerText = document.querySelector("footer p");
 
@@ -160,9 +158,9 @@ function updateFooterYear() {
 }
 
 
-/* =========================================
-   6. PROJECT INFORMATION
-========================================= */
+// =========================================
+// 6. PROJECT INFORMATION
+// =========================================
 const projects = {
 
     "student-result-portal": {
@@ -185,7 +183,6 @@ const projects = {
         github: "https://github.com/Gebre-developer/student-result-portal"
     },
 
-
     "portfolio": {
         title: "Personal Portfolio Website",
         subtitle: "My Personal Website",
@@ -207,7 +204,6 @@ const projects = {
         github: "https://github.com/Gebre-developer"
     },
 
-
     "netflix-clone": {
         title: "Netflix Clone",
         subtitle: "Movie Streaming Interface",
@@ -227,7 +223,6 @@ const projects = {
         demo: "",
         github: "https://github.com/Gebre-developer"
     },
-
 
     "ethiocare": {
         title: "EthioCare Connect",
@@ -249,7 +244,6 @@ const projects = {
         github: "https://github.com/Gebre-developer"
     },
 
-
     "yetizta": {
         title: "Yetizta",
         subtitle: "Ethiopian Learning Platform",
@@ -269,7 +263,6 @@ const projects = {
         demo: "",
         github: "https://github.com/Gebre-developer"
     },
-
 
     "ufms": {
         title: "University Facility Management System (UFMS)",
@@ -296,27 +289,23 @@ const projects = {
 };
 
 
-/* =========================================
-   7. LOAD PROJECT DETAILS
-========================================= */
+// =========================================
+// 7. LOAD PROJECT DETAILS
+// =========================================
 function loadProjectDetails() {
 
-    // Get project ID from URL
     const projectId = new URLSearchParams(window.location.search)
         .get("project");
 
     const project = projects[projectId];
 
-    // Find HTML elements
     const title = document.getElementById("project-title");
     const subtitle = document.getElementById("project-subtitle");
     const description = document.getElementById("project-description");
     const purpose = document.getElementById("project-purpose");
 
-    // Stop if not project details page
     if (!title) return;
 
-    // Check if project exists
     if (!project) {
         title.textContent = "Project Not Found";
         subtitle.textContent = "Please select a project from the projects page.";
@@ -325,7 +314,6 @@ function loadProjectDetails() {
         return;
     }
 
-    // Display project information
     document.title = project.title + " | Project Details";
 
     title.textContent = project.title;
@@ -378,9 +366,9 @@ function loadProjectDetails() {
 }
 
 
-/* =========================================
-   8. RUN ALL FUNCTIONS
-========================================= */
+// =========================================
+// 8. RUN ALL FUNCTIONS
+// =========================================
 document.addEventListener("DOMContentLoaded", function () {
 
     setActiveNav();

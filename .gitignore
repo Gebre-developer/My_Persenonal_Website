@@ -12,3 +12,10 @@ vendor/
 # OS files
 .DS_Store
 Thumbs.db
+# Private database backup
+backend/database/personal_website.sql
+
+# Temporary editor files
+*.swp
+*.save
+*~
