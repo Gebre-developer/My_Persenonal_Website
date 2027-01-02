@@ -66,24 +66,81 @@ function setupContactForm() {
 
     if (!form) return;
 
-    form.addEventListener("submit", function (event) {
+    const API_URL =
+        "https://my-persenonal-website.onrender.com/backend/api/contact.php";
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
         const name = document.getElementById("my-name").value.trim();
         const email = document.getElementById("my-email").value.trim();
         const subject = document.getElementById("my-subject").value.trim();
         const message = document.getElementById("my-message").value.trim();
 
+        // Check empty fields
         if (!name || !email || !subject || !message) {
-            event.preventDefault();
             alert("Please fill in all fields.");
             return;
         }
 
-        // Temporary response until a backend is connected
-        event.preventDefault();
+        const submitButton = form.querySelector('[type="submit"]');
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : "";
 
-        alert("Thank you, " + name + "! Your message has been received.");
+        // Disable button while sending
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+        }
 
-        form.reset();
+        try {
+            // Send contact information to PHP backend
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message
+                })
+            });
+
+            const result = await response.json();
+
+            // Check server response
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to send your message."
+                );
+            }
+
+            // Success only after database insertion
+            alert(
+                "Thank you, " + name +
+                "! Your message has been saved successfully."
+            );
+
+            form.reset();
+
+        } catch (error) {
+            console.error("Contact form error:", error);
+
+            alert(
+                error.message ||
+                "Unable to send your message. Please try again later."
+            );
+
+        } finally {
+            // Enable button again
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
     });
 }
 
@@ -244,22 +301,22 @@ const projects = {
 ========================================= */
 function loadProjectDetails() {
 
-    // Get the project ID from the URL
+    // Get project ID from URL
     const projectId = new URLSearchParams(window.location.search)
         .get("project");
 
     const project = projects[projectId];
 
-    // Find the HTML elements
+    // Find HTML elements
     const title = document.getElementById("project-title");
     const subtitle = document.getElementById("project-subtitle");
     const description = document.getElementById("project-description");
     const purpose = document.getElementById("project-purpose");
 
-    // Stop if this is not the project details page
+    // Stop if not project details page
     if (!title) return;
 
-    // Check if the project exists
+    // Check if project exists
     if (!project) {
         title.textContent = "Project Not Found";
         subtitle.textContent = "Please select a project from the projects page.";
