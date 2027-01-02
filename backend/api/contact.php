@@ -2,16 +2,28 @@
 
 declare(strict_types=1);
 
+// JSON response
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
+
+// Allow your Vercel frontend only
+$allowedOrigin = 'https://mypersenonalwebsite.vercel.app';
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if ($origin === $allowedOrigin) {
+    header("Access-Control-Allow-Origin: $allowedOrigin");
+}
+
+header('Vary: Origin');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
+// Handle browser preflight requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
 
+// JSON response function
 function respond(int $status, array $data): void
 {
     http_response_code($status);
@@ -19,37 +31,56 @@ function respond(int $status, array $data): void
     exit;
 }
 
+// Accept POST requests only
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    respond(405, ['success' => false, 'message' => 'Method not allowed.']);
+    respond(405, [
+        'success' => false,
+        'message' => 'Method not allowed.'
+    ]);
 }
 
+// Read JSON request
 $data = json_decode(file_get_contents('php://input'), true);
 
 if (!is_array($data)) {
-    respond(400, ['success' => false, 'message' => 'Invalid request data.']);
+    respond(400, [
+        'success' => false,
+        'message' => 'Invalid request data.'
+    ]);
 }
 
+// Get submitted values
 $name = trim($data['name'] ?? '');
 $email = trim($data['email'] ?? '');
 $subject = trim($data['subject'] ?? '');
 $message = trim($data['message'] ?? '');
 
+// Validate required fields
 if ($name === '' || $email === '' || $subject === '' || $message === '') {
-    respond(422, ['success' => false, 'message' => 'Please fill in all fields.']);
+    respond(422, [
+        'success' => false,
+        'message' => 'Please fill in all fields.'
+    ]);
 }
 
+// Validate lengths and email
 if (
     strlen($name) > 100 ||
     strlen($email) > 255 ||
     strlen($subject) > 200 ||
     !filter_var($email, FILTER_VALIDATE_EMAIL)
 ) {
-    respond(422, ['success' => false, 'message' => 'Please check your information and try again.']);
+    respond(422, [
+        'success' => false,
+        'message' => 'Please check your information and try again.'
+    ]);
 }
 
 try {
+    // Connect to Neon PostgreSQL
     $pdo = require __DIR__ . '/../config/database.php';
 
+    // Save contact message
     $sql = "
         INSERT INTO contact_messages
             (sender_name, sender_email, subject, message)
@@ -72,6 +103,8 @@ try {
     ]);
 
 } catch (Throwable $e) {
+
+    // Log technical error on the server
     error_log($e->getMessage());
 
     respond(500, [
