@@ -27,7 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 function respond(int $status, array $data): void
 {
     http_response_code($status);
-    echo json_encode($data);
+
+    echo json_encode(
+        $data,
+        JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+    );
+
     exit;
 }
 
@@ -56,7 +61,12 @@ $subject = trim($data['subject'] ?? '');
 $message = trim($data['message'] ?? '');
 
 // Validate required fields
-if ($name === '' || $email === '' || $subject === '' || $message === '') {
+if (
+    $name === '' ||
+    $email === '' ||
+    $subject === '' ||
+    $message === ''
+) {
     respond(422, [
         'success' => false,
         'message' => 'Please fill in all fields.'
@@ -77,6 +87,7 @@ if (
 }
 
 try {
+
     // Connect to Neon PostgreSQL
     $pdo = require __DIR__ . '/../config/database.php';
 
@@ -104,9 +115,23 @@ try {
 
 } catch (Throwable $e) {
 
-    // Log technical error on the server
-    error_log($e->getMessage());
+    // Log complete technical error for Render
+    error_log(
+        'CONTACT API ERROR: ' .
+        get_class($e) . ': ' .
+        $e->getMessage()
+    );
 
+    // Log underlying database error, if available
+    if ($e->getPrevious() !== null) {
+        error_log(
+            'DATABASE ERROR: ' .
+            get_class($e->getPrevious()) . ': ' .
+            $e->getPrevious()->getMessage()
+        );
+    }
+
+    // Return a safe message to the frontend
     respond(500, [
         'success' => false,
         'message' => 'Unable to save your message. Please try again later.'
